@@ -1,0 +1,120 @@
+{
+    "scene_info": {
+        "title": "The Hidden Descent",
+        "scene_id": "scene_4",
+        "location": "Brasswright's Workshop - Hidden Basement Access",
+        "atmosphere": "ominous and charged with Aether energy, leading into darkness"
+    },
+    "narrative": {
+        "opening": "The clockwork thugs lie shattered on the workshop floor. The whirring and hissing is replaced by an unsettling, rhythmic thrumming coming from beneath your very feet. You recall the journal entry: 'They meet where the old city's heart still beats—beneath the iron rivers.'",
+        "environment": "One of the thugs was thrown against a heavy workbench in the back of the room during the fight. The bench has been knocked aside, revealing something it was clearly meant to hide: a heavy iron trapdoor set into the floor. The 'chained gear' symbol is etched into its handle.",
+        "interior": "Wrenching the door open reveals a dark, mechanical freight elevator. The thrumming from below is stronger now, accompanied by the ozone-like smell of raw Aether energy. This must be the way down."
+    },
+    "hint": {
+        "recommended_command": "investigate trapdoor OR investigate elevator OR perception",
+        "description": "The trapdoor has been revealed. You can investigate it further, examine the elevator mechanism, or use your senses to gather more information before descending."
+    },
+    "checks": {
+        "investigation_trapdoor": {
+            "type": "investigation",
+            "dc": 12,
+            "location": "trapdoor",
+            "success": {
+                "description": "The trapdoor is heavily reinforced, designed to remain hidden. The chained gear symbol etched into the handle matches the one on the broken cog you found earlier. Fresh scratches around the edges suggest it's been used recently—likely within the past few days.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "The trapdoor appears to be a simple access hatch, though the chained gear symbol catches your eye."
+            }
+        },
+        "investigation_elevator": {
+            "type": "investigation",
+            "dc": 14,
+            "location": "elevator",
+            "success": {
+                "description": "The elevator is a industrial freight lift, sturdy but old. Grease stains and worn cables suggest regular use despite its abandoned appearance. You notice a small maintenance log attached to the wall—the last entry is dated yesterday, signed only with the chained gear symbol.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "The elevator looks functional, if somewhat decrepit. The mechanism seems straightforward enough to operate."
+            }
+        },
+        "perception_chamber": {
+            "type": "perception",
+            "dc": 13,
+            "location": "elevator_shaft",
+            "success": {
+                "description": "Peering down the shaft, you can see faint blue-green light emanating from far below—the telltale glow of concentrated Aether energy. The rhythmic thrumming creates a pattern: three beats, pause, three beats. Almost like a heartbeat.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "The shaft descends into darkness. You can hear the thrumming but cannot determine its source."
+            }
+        },
+        "arcana_energy": {
+            "type": "arcana",
+            "dc": 15,
+            "location": "elevator_shaft",
+            "success": {
+                "description": "The Aether energy rising from below is immense—far more than any legal operation should possess. This concentration could power dozens of industrial machines simultaneously. Whatever is down there, it's drawing on a massive source of raw Aether.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 2
+                    }
+                }
+            },
+            "failure": {
+                "description": "You sense Aether energy below, but cannot determine its magnitude or purpose."
+            }
+        }
+    },
+    "locations": {
+        "trapdoor": {
+            "description": "A heavy iron trapdoor with the chained gear symbol etched into its handle",
+            "available_checks": ["investigation_trapdoor"]
+        },
+        "elevator": {
+            "description": "A dark, mechanical freight elevator descending into the earth",
+            "available_checks": ["investigation_elevator", "perception_chamber", "arcana_energy"]
+        }
+    },
+    "items": {
+        "maintenance_log": {
+            "name": "Maintenance Log",
+            "description": "A small log showing recent elevator use, signed with the chained gear symbol",
+            "significance": "Evidence of ongoing Assembly activity"
+        }
+    },
+    "clues": {
+        "recent_activity": {
+            "name": "Recent Assembly Activity",
+            "description": "The elevator and trapdoor show signs of use within the past few days",
+            "source": "trapdoor_investigation"
+        },
+        "aether_concentration": {
+            "name": "Massive Aether Source",
+            "description": "An enormous concentration of Aether energy emanates from deep below",
+            "source": "elevator_shaft"
+        },
+        "heartbeat_pattern": {
+            "name": "Rhythmic Thrumming",
+            "description": "The Aether energy pulses in a pattern like a heartbeat: three beats, pause, three beats",
+            "source": "perception_check"
+        }
+    },
+    "next_scenes": {
+        "descend_elevator": "scene_5"
+    }
+}

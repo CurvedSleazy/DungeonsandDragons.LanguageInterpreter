@@ -1,0 +1,107 @@
+{
+    "scene_info": {
+        "title": "Clockwork Ambush",
+        "scene_id": "scene_3",
+        "location": "Brasswright's Workshop - Back Room",
+        "atmosphere": "tense, mechanical whirring growing louder"
+    },
+    "narrative": {
+        "opening": "As you investigate, the whirring grows louder. Two humanoid figures emerge from the shadows—Clockwork Thugs, their brass faces expressionless, steam hissing from joints. They advance with mechanical precision.",
+        "environment": "The back room is cluttered with half-finished automata and mechanical components. Shadows dance across brass surfaces as the constructs move."
+    },
+    "hint": {
+        "recommended_command": "attack OR flee",
+        "description": "You are now in combat! You must either fight the Clockwork Thugs or flee to escape. Use your character abilities to survive!"
+    },
+    "combat_encounter": {
+        "enemies": [
+            {
+                "name": "Clockwork Thug",
+                "count": 2,
+                "cr": "1/2",
+                "stats": {
+                    "ac": 13,
+                    "hp": 22,
+                    "speed": "30 ft.",
+                    "abilities": {
+                        "str": 14,
+                        "dex": 11,
+                        "con": 14,
+                        "int": 3,
+                        "wis": 10,
+                        "cha": 1
+                    },
+                    "immunities": {
+                        "damage": ["Poison", "Psychic"],
+                        "conditions": ["Charmed", "Exhaustion", "Frightened", "Paralyzed", "Petrified", "Poisoned"]
+                    }
+                },
+                "actions": {
+                    "piston_fist": {
+                        "name": "Piston Fist",
+                        "attack_bonus": 4,
+                        "range": "5 ft.",
+                        "damage": "6 (1d8+2) bludgeoning damage"
+                    },
+                    "steam_burst": {
+                        "name": "Steam Burst",
+                        "recharge": "5-6",
+                        "area": "15-foot cone",
+                        "save": "DC 12 DEX",
+                        "damage": "7 (2d6) fire damage"
+                    }
+                }
+            }
+        ],
+        "tactics": [
+            "Thugs attack the nearest target relentlessly",
+            "Use Steam Burst when multiple targets are grouped",
+            "Fight until destroyed (no morale checks)"
+        ]
+    },
+    "flee_outcome": {
+        "description": "You retreat from the workshop, escaping the clanking of gears and hiss of steam. The constructs do not follow outside their master’s domain.",
+        "next_scene": "scene_1",
+        "state_changes": {
+            "workshop_escaped": true
+        }
+    },
+    "loot": {
+        "broken_power_cell": {
+            "name": "Broken Power Cell",
+            "description": "A fractured power cell that still glows faintly with residual aether energy",
+            "type": "quest_item",
+            "add_to_inventory": true
+        },
+        "currency": {
+            "gold_value": 15,
+            "description": "brass parts that can be sold for scrap"
+        }
+    },
+    "checks": {
+        "perception_after_combat": {
+            "type": "perception",
+            "dc": 10,
+            "trigger": "post_combat",
+            "success": {
+                "description": "One of the Thugs has the same chained gear symbol etched into its chassis, confirming the Assembly's involvement.",
+                "rewards": {
+                    "state_changes": {
+                        "assembly_connection_confirmed": true
+                    }
+                }
+            },
+            "failure": {
+                "description": "The broken clockwork bodies lie in pieces, but you don't notice anything particularly distinctive about their construction."
+            }
+        }
+    },
+    "state_changes": {
+        "has_power_cell": true,
+        "workshop_cleared": true
+    },
+    "next_scenes": {
+        "continue_investigation": "scene_4",
+        "leave_workshop": "scene_1"
+    }
+}

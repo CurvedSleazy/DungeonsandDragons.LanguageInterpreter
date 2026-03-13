@@ -1,0 +1,67 @@
+{
+    "name": "Bard",
+    "hit_die": "d8",
+    "saving_throws": ["Dexterity", "Charisma"],
+    "proficiencies": [
+        "Light armor",
+        "Simple weapons",
+        "Hand crossbows",
+        "Longswords",
+        "Rapiers",
+        "Shortswords"
+    ],
+    "starting_equipment": [
+        "Rapier",
+        "Diplomat's pack",
+        "Lute",
+        "Leather armor",
+        "Dagger"
+    ],
+    "subclasses": ["College of Lore", "College of Valor", "College of Glamour"],
+    "skill_proficiencies": ["deception", "performance", "persuasion", "insight"],
+    "ability_scores": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 12,
+        "wisdom": 10,
+        "charisma": 16
+    },
+    "features": [
+        "Level 1: Spellcasting",
+        "Level 1: Bardic Inspiration",
+        "Level 2: Jack of All Trades",
+        "Level 2: Song of Rest"
+    ],
+    "spells": [
+        {
+            "name": "Vicious Mockery",
+            "level": 0,
+            "school": "Enchantment",
+            "casting_time": "1 action",
+            "range": "60 feet",
+            "duration": "Instantaneous"
+        },
+        {
+            "name": "Healing Word",
+            "level": 1,
+            "school": "Evocation",
+            "casting_time": "1 bonus action",
+            "range": "60 feet",
+            "duration": "Instantaneous"
+        },
+        {
+            "name": "Charm Person",
+            "level": 1,
+            "school": "Enchantment",
+            "casting_time": "1 action",
+            "range": "30 feet",
+            "duration": "1 hour"
+        }
+    ],
+    "special_abilities": {
+        "bardic_inspiration": "Grant a Bardic Inspiration die (d6) to an ally for ability checks, attack rolls, or saving throws.",
+        "jack_of_all_trades": "Add half proficiency bonus to any ability check that doesn't already include proficiency."
+    },
+    "bardic_inspiration_uses": 3
+}

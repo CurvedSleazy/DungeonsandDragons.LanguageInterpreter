@@ -1,0 +1,39 @@
+{
+    "name": "Barbarian",
+    "hit_die": "d12",
+    "saving_throws": ["Strength", "Constitution"],
+    "proficiencies": [
+        "Light armor",
+        "Medium armor", 
+        "Shields",
+        "Simple weapons",
+        "Martial weapons"
+    ],
+    "starting_equipment": [
+        "Greataxe",
+        "Two handaxes",
+        "Explorer's pack",
+        "Four javelins"
+    ],
+    "subclasses": ["Berserker", "Totem Warrior"],
+    "skill_proficiencies": ["athletics", "intimidation"],
+    "ability_scores": {
+        "strength": 16,
+        "dexterity": 14,
+        "constitution": 15,
+        "intelligence": 8,
+        "wisdom": 10,
+        "charisma": 12
+    },
+    "features": [
+        "Level 1: Rage",
+        "Level 1: Unarmored Defense",
+        "Level 2: Reckless Attack",
+        "Level 2: Danger Sense"
+    ],
+    "spells": [],
+    "special_abilities": {
+        "rage": "Advantage on Strength checks, +2 damage, resistance to bludgeoning/piercing/slashing."
+    },
+    "rage_uses": 2
+}

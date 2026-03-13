@@ -1,0 +1,74 @@
+{
+    "name": "Druid",
+    "hit_die": "d8",
+    "saving_throws": ["Intelligence", "Wisdom"],
+    "proficiencies": [
+        "Light armor",
+        "Medium armor",
+        "Shields",
+        "Clubs",
+        "Daggers",
+        "Darts",
+        "Javelins",
+        "Maces",
+        "Quarterstaffs",
+        "Scimitars",
+        "Sickles",
+        "Slings",
+        "Spears"
+    ],
+    "starting_equipment": [
+        "Wooden shield",
+        "Scimitar",
+        "Leather armor",
+        "Druidic focus",
+        "Explorer's pack"
+    ],
+    "subclasses": ["Circle of the Land", "Circle of the Moon", "Circle of Dreams"],
+    "skill_proficiencies": ["nature", "perception", "animal_handling", "survival"],
+    "ability_scores": {
+        "strength": 10,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 12,
+        "wisdom": 16,
+        "charisma": 8
+    },
+    "features": [
+        "Level 1: Spellcasting",
+        "Level 1: Druidic",
+        "Level 2: Wild Shape",
+        "Level 2: Druid Circle"
+    ],
+    "spells": [
+        {
+            "name": "Shillelagh",
+            "level": 0,
+            "school": "Transmutation",
+            "casting_time": "1 bonus action",
+            "range": "Touch",
+            "duration": "1 minute"
+        },
+        {
+            "name": "Entangle",
+            "level": 1,
+            "school": "Conjuration",
+            "casting_time": "1 action",
+            "range": "90 feet",
+            "duration": "Concentration, up to 1 minute"
+        },
+        {
+            "name": "Goodberry",
+            "level": 1,
+            "school": "Transmutation",
+            "casting_time": "1 action",
+            "range": "Touch",
+            "duration": "Instantaneous"
+        }
+    ],
+    "special_abilities": {
+        "wild_shape": "Transform into a beast with CR 1/4 or lower (no flying or swimming speed).",
+        "druidic": "You know Druidic, the secret language of druids."
+    },
+    "wild_shape_uses": 2
+}

@@ -1,0 +1,46 @@
+{
+    "scene_info": {
+        "title": "Opening - Gearford Plaza",
+        "scene_id": "scene_1",
+        "location": "Gearford Plaza",
+        "atmosphere": "bustling with merchants, inventors, and curious onlookers"
+    },
+    "narrative": {
+        "opening": "The Grand Exposition of Progress looms three days away. Gearford bustles with merchants, inventors, and curious onlookers.",
+        "environment": "Steam whistles pierce the air as airships dock at bronze moorings. Clockwork vendors sell mechanical songbirds and self-winding pocket watches.",
+        "player_intro": "You stand in the plaza, surrounded by the energy of innovation, when a city guardsman approaches your party with urgency in his eyes.",
+        "character_intro": "Guard Captain Morris: \"You there! You look like capable folk. We've got a situation—Professor Alden Brasswright, the genius behind the Exposition's centerpiece, has vanished. His workshop was found in disarray this morning. The Commissioner is offering 200 gold pieces to anyone who can find him before the Exposition opens. Interested?\"",
+        "hint": "Hint: try commands like: talk to Morris  OR  talk to Captain Guard Morris"
+    },
+    "hint": {
+        "recommended_command": "talk to Morris",
+        "description": "The guard captain is waiting for your response. Try talking to him to learn more about the mission."
+    },
+    "character": {
+        "name": "Guard Captain Morris",
+        "description": "A city guardsman with urgency in his eyes",
+        "role": "quest_giver"
+    },
+    "dialogue": {
+        "option_1": {
+    "text": "We'll take the job. Where's the workshop?",
+    "response": "The workshop is in the Cogworks District, Brass Lane 14.",
+    "next_scene": "scene_two"
+        },
+        "option_2": {
+            "text": "What makes you think we can help?",
+            "response": "Professor Brasswright was last seen two nights ago, working late. His assistant found the door forced open, papers scattered, and strange marks on the floor. No blood, thank the gears, but... something's not right. The workshop is in the Cogworks District, Brass Lane 14.",
+            "next_scene": null
+        },
+        "option_3": {
+            "text": "200 gold? Make it 300.",
+            "check": {
+                "type": "persuasion",
+                "dc": 13
+            },
+            "success_response": "Fine, 300. But results, understand?",
+            "failure_response": "Take it or leave it. I've got other leads.",
+            "next_scene": "scene_two"
+        }
+    }
+}

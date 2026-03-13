@@ -1,0 +1,122 @@
+{
+    "scene_info": {
+        "title": "Brasswright's Workshop",
+        "scene_id": "scene_2",
+        "location": "Cogworks District, Brass Lane 14",
+        "atmosphere": "darkened and ransacked, showing signs of forced entry"
+    },
+    "narrative": {
+        "opening": "The workshop is a three-story building of brick and iron, its windows darkened. A mechanical sign reading 'BRASSWRIGHT & CO. - INNOVATIONS IN AETHER MECHANICS' hangs askew above the door.",
+        "environment": "The door itself has been forced—splinters of wood around a broken lock.",
+        "interior": "Inside, the workshop is chaos. Blueprints litter the floor, some torn. Workbenches are overturned. A large chalkboard displays complex equations about 'Aether Resonance' and 'Harmonic Destabilization.'"
+    },
+    "hint": {
+        "recommended_command": "investigate entrance OR investigate main_workshop OR investigate chalkboard",
+        "description": "There are several locations to investigate. Try investigating specific areas to find clues about what happened to Professor Brasswright."
+    },
+    "checks": {
+        "investigation_entry": {
+            "type": "investigation",
+            "dc": 13,
+            "location": "entrance",
+            "success": {
+                "description": "You notice boot prints leading in and out, but also peculiar circular indentations—like something wheeled or mechanical moved through. Near the doorway, a broken brass cog lies partially buried in sawdust. It bears an unfamiliar symbol: a gear surrounded by chains.",
+                "rewards": {
+                    "inventory_add": ["Broken Cog"],
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "The workshop appears ransacked, but you can't determine much beyond the obvious forced entry."
+            }
+        },
+        "investigation_interior": {
+            "type": "investigation",
+            "dc": 15,
+            "location": "interior",
+            "success": {
+                "description": "You find a hidden compartment beneath a workbench. Inside: a journal with the last entry dated two nights ago.",
+                "journal_entry": "They've found me. The Assembly knows I won't give them the Core's activation codes. If I disappear, look for the symbol—the chained gear. They meet where the old city's heart still beats—beneath the iron rivers. -A.B.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "You search the workbenches but find nothing of particular note beyond the scattered blueprints and tools."
+            }
+        },
+        "arcana": {
+            "type": "arcana",
+            "dc": 14,
+            "location": "chalkboard",
+            "success": {
+                "description": "The equations on the board describe a device capable of channeling massive amounts of Aether energy—enough to power the entire city for decades, or to cause catastrophic destruction if destabilized.",
+                "rewards": {
+                    "state_changes": {
+                        "aether_knowledge": 1
+                    }
+                }
+            },
+            "failure": {
+                "description": "The equations are too complex for you to decipher without specialized knowledge."
+            }
+        },
+        "perception": {
+            "type": "perception",
+            "dc": 12,
+            "location": "interior",
+            "success": {
+                "description": "You hear mechanical whirring from the back room.",
+                "trigger": "investigate_noise"
+            },
+            "failure": {
+                "description": "The workshop is eerily quiet aside from the distant sounds of the city outside."
+            }
+        }
+    },
+    "locations": {
+        "entrance": {
+            "description": "The forced doorway with splinters and broken lock",
+            "available_checks": ["investigation_entry"]
+        },
+        "main_workshop": {
+            "description": "The main floor with overturned workbenches and scattered blueprints",
+            "available_checks": ["investigation_interior", "arcana", "perception"]
+        },
+        "chalkboard": {
+            "description": "A large chalkboard covered in complex Aether equations",
+            "available_checks": ["arcana"]
+        }
+    },
+    "items": {
+        "broken_cog": {
+            "name": "Broken Cog",
+            "description": "A brass cog bearing an unfamiliar symbol: a gear surrounded by chains",
+            "significance": "Symbol of the mysterious Assembly"
+        }
+    },
+    "clues": {
+        "chained_gear_symbol": {
+            "name": "Chained Gear Symbol",
+            "description": "A gear surrounded by chains - the mark of a secretive organization",
+            "source": "broken_cog"
+        },
+        "journal_clue": {
+            "name": "Professor's Journal Entry",
+            "description": "Points to 'beneath the iron rivers' where the old city's heart still beats",
+            "source": "hidden_compartment"
+        },
+        "aether_core": {
+            "name": "Aether Core Knowledge",
+            "description": "A powerful device capable of powering the city or causing destruction",
+            "source": "chalkboard_equations"
+        }
+    },
+    "next_scenes": {
+        "investigate_noise": "scene_three"
+    }
+}

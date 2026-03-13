@@ -1,0 +1,65 @@
+{
+    "name": "Cleric",
+    "hit_die": "d8",
+    "saving_throws": ["Wisdom", "Charisma"],
+    "proficiencies": [
+        "Light armor",
+        "Medium armor",
+        "Shields",
+        "Simple weapons"
+    ],
+    "starting_equipment": [
+        "Mace",
+        "Scale mail",
+        "Shield",
+        "Holy symbol",
+        "Priest's pack"
+    ],
+    "subclasses": ["Life Domain", "Light Domain", "War Domain", "Knowledge Domain"],
+    "skill_proficiencies": ["insight", "persuasion", "religion"],
+    "ability_scores": {
+        "strength": 12,
+        "dexterity": 10,
+        "constitution": 14,
+        "intelligence": 13,
+        "wisdom": 16,
+        "charisma": 15
+    },
+    "features": [
+        "Level 1: Spellcasting",
+        "Level 1: Divine Domain",
+        "Level 2: Channel Divinity",
+        "Level 2: Turn Undead"
+    ],
+    "spells": [
+        {
+            "name": "Guidance",
+            "level": 0,
+            "school": "Divination",
+            "casting_time": "1 action",
+            "range": "Touch",
+            "duration": "1 minute"
+        },
+        {
+            "name": "Bless",
+            "level": 1,
+            "school": "Enchantment",
+            "casting_time": "1 action",
+            "range": "30 feet",
+            "duration": "Concentration, up to 1 minute"
+        },
+        {
+            "name": "Cure Wounds",
+            "level": 1,
+            "school": "Evocation",
+            "casting_time": "1 action",
+            "range": "Touch",
+            "duration": "Instantaneous"
+        }
+    ],
+    "special_abilities": {
+        "turn_undead": "Undead must make Wisdom saving throw or be turned for 1 minute.",
+        "channel_divinity": "Can use Channel Divinity to fuel powerful divine abilities."
+    },
+    "channel_divinity_uses": 1
+}
